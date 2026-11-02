@@ -5114,5 +5114,190 @@ const EXERCISES = [
    "Kracht"
   ],
   "video": null
+ },
+ {
+  "id": 261,
+  "naam": "Heel raises met bal",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Ga rechtop staan op een verhoogje met een bal tussen je enkels/hielen. 2. Duw jezelf langzaam omhoog op je tenen. 3. Houd bovenaan 1-2 seconden vast. 4. Zak gecontroleerd terug naar de beginpositie. Focus: Kracht kuit, tibialis posterior. Deze oefening kan je ook 10x doen voor je start met lopen als activatie-oefening",
+  "materiaal": [
+   "Rode bal",
+   "Step"
+  ],
+  "spiergroep": [
+   "Kuiten"
+  ],
+  "type": [
+   "Kracht"
+  ],
+  "video": null
+ },
+ {
+  "id": 262,
+  "naam": "Side lunge met medbal",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Sta rechtop op één been met de medbal boven je hoofd. 2. Zet een grote stap zijwaarts. 3. Buig het steunbeen terwijl je de bal richting de grond brengt. 4. Houd het andere been gestrekt. 5. Duw jezelf terug naar de startpositie. Focus: evenwicht, adductor",
+  "materiaal": [
+   "Medicine ball"
+  ],
+  "spiergroep": [
+   "Adductoren",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 263,
+  "naam": "Floating heel split squat",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "4x20” elke zijde",
+  "beschrijving": "1. Houd een gewichtje vast in elk hand. 2. Neem een split-stance aan (één voet voor, één achter). 3. Houd de hiel van het voorste been net boven de grond (\"floating heel\"). 4. Zak recht naar beneden totdat beide knieën ongeveer 90° gebogen zijn. 5. Houd de romp recht en houd 20”. Focus: kracht quadriceps en kuiten",
+  "materiaal": [
+   "Gewichtje"
+  ],
+  "spiergroep": [
+   "Quadriceps",
+   "Kuiten"
+  ],
+  "type": [
+   "Kracht"
+  ],
+  "video": null
+ },
+ {
+  "id": 264,
+  "naam": "Abductie vanop één been",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Sta op één been met een rekker rond je voorvoeten en licht gebogen door de knie. 2. Houd beide tenen gedurende de volledige oefening naar voor gericht. 3. Hef het vrije been zijwaarts. 4. Beweeg gecontroleerd zonder het bovenlichaam mee te laten kantelen. 5. Breng het been rustig terug. Focus: evenwicht/enkelstabiliteit, abductoren. Deze oefening kan je ook 10x doen voor je start met lopen als activatie-oefening",
+  "materiaal": [
+   "Rekker/elastiek"
+  ],
+  "spiergroep": [
+   "Abductoren",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 265,
+  "naam": "Adductor side plank + switch sides",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "5x10”",
+  "beschrijving": "1. Ga in zijlig steunen op je onderarm. 2. Steun op de voet van het bovenste been en de onderarm. 3. Hef je heupen van de grond zodat je lichaam een rechte lijn vormt. 4. Het onderste been hangt vrij van de grond. 5. Houd de positie vast gedurende de 10 seconden. 6. Laat de heupen gecontroleerd zakken. 7. Draai om en herhaal aan de andere zijde. Focus: kracht adductoren en rompstabiliteit",
+  "materiaal": [
+   "Geen (bodyweight)"
+  ],
+  "spiergroep": [
+   "Adductoren",
+   "Core"
+  ],
+  "type": [
+   "Kracht"
+  ],
+  "video": null
+ },
+ {
+  "id": 266,
+  "naam": "Step up box",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Plaats één voet volledig op de box. 2. Leun licht voorover vanuit de heup. 3. Duw jezelf omhoog via het been op de box. 4. Kom volledig rechtop staan bovenop de box. 5. Zak gecontroleerd terug naar de startpositie. Focus: stabiliteit, kracht quadriceps",
+  "materiaal": [
+   "Plyobox"
+  ],
+  "spiergroep": [
+   "Quadriceps",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 267,
+  "naam": "Superman vanuit bear hold",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Neem een bear hold aan: handen onder schouders, knieën onder heupen, knieën enkele centimeters van de grond. 2. Strek gelijktijdig één arm naar voren en het tegenovergestelde been naar achteren. 3. Keer gecontroleerd terug naar de bear hold. 4. Wissel van zijde. Focus: rompstabiliteit en coördinatie",
+  "materiaal": [
+   "Geen (bodyweight)"
+  ],
+  "spiergroep": [
+   "Core",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 268,
+  "naam": "Benchpress op zitbal",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Neem plaats op een zitbal met dumbbells in de handen. 2. Wandel met je voeten naar voren zodat je schouders en bovenrug op de bal rusten. 3. Houd heupen hoog. 4. Start met de gewichten ter hoogte van de borst. 5. Duw de gewichten recht omhoog. 6. Laat ze gecontroleerd zakken tot de startpositie. Focus: kracht borst en schouders, rompstabiliteit",
+  "materiaal": [
+   "Swiss ball",
+   "Dumbells"
+  ],
+  "spiergroep": [
+   "Borst",
+   "Schouders",
+   "Core"
+  ],
+  "type": [
+   "Kracht"
+  ],
+  "video": null
+ },
+ {
+  "id": 269,
+  "naam": "Stretching kuit tegen de muur",
+  "maand": "November 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "3x10-20”",
+  "beschrijving": "Gastrocnemius (bovenste kuitspier): 1. Ga met je gezicht naar een muur staan. 2. Plaats de voorvoet van het te stretchen been tegen de muur, met de hiel op de grond. 3. Houd het been gestrekt. 4. Breng je heupen rustig naar voren totdat je spanning voelt in de kuit. 5. Houd de stretch 10-20 seconden aan. 6. Wissel van been. Soleus (diepere kuitspier): 1. Neem dezelfde uitgangspositie aan met de voorvoet tegen de muur. 2. Buig nu de knie van het te stretchen been licht naar voren. 3. Houd de hiel stevig op de grond. 4. Voel de rek lager en dieper in de kuit. 5. Houd 10-20 seconden aan. 6. Wissel van been. Focus: stretching kuiten",
+  "materiaal": [
+   "Geen (bodyweight)"
+  ],
+  "spiergroep": [
+   "Kuiten"
+  ],
+  "type": [
+   "Stretch"
+  ],
+  "video": null
  }
 ];
