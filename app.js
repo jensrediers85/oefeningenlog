@@ -30,6 +30,7 @@ let descOverrides = new Map(); // exerciseId -> custom beschrijving text
 let tagOverrides = new Map(); // exerciseId -> {type, materiaal, spiergroep}
 let repsOverrides = new Map(); // exerciseId -> sets_reps string
 let weightOverrides = new Map(); // exerciseId -> weight string (kg), only meaningful for Dumbells exercises
+let medballOverrides = new Map(); // exerciseId -> medicine ball weight string ("4","6","8"), stored in the exerciseBands collection with kind:"medball"
 let bandOverrides = new Map(); // exerciseId -> band strength string ("1".."5"), only meaningful for Rekker/elastiek exercises
 let deletedSet = new Set(); // exerciseIds (as strings) permanently removed, no in-app restore
 let hiddenSet = new Set(); // exerciseIds (as strings) hidden, restorable via "Verborgen oefeningen"
@@ -270,11 +271,13 @@ async function loadBandOverrides(){
   try{
     await withRetry(async () => {
       bandOverrides = new Map();
+      medballOverrides = new Map();
       const qy = query(collection(db, "exerciseBands"), where("uid", "==", currentUser.uid));
       const snap = await withTimeout(getDocs(qy), 10000, "timeout");
       snap.forEach(d => {
         const data = d.data();
-        bandOverrides.set(data.exerciseId, data.strength || "");
+        if(data.kind === "medball") medballOverrides.set(data.exerciseId, data.strength || "");
+        else bandOverrides.set(data.exerciseId, data.strength || "");
       });
     }, "loadBandOverrides");
   }catch(e){ console.error("Kon elastiek-sterkte niet laden", e); }
@@ -284,6 +287,12 @@ async function saveBandStrength(exId, value){
   const ref = doc(db, "exerciseBands", `${currentUser.uid}_${exId}`);
   await setDoc(ref, { uid: currentUser.uid, exerciseId: exId, strength: value });
   bandOverrides.set(exId, value);
+}
+
+async function saveMedballWeight(exId, value){
+  const ref = doc(db, "exerciseBands", `${currentUser.uid}_${exId}_medball`);
+  await setDoc(ref, { uid: currentUser.uid, exerciseId: exId, kind: "medball", strength: value });
+  medballOverrides.set(exId, value);
 }
 
 // ===== Personal note per exercise (e.g. "laatst gedaan: 3x12") =====
@@ -393,6 +402,9 @@ function activeFilterCount(){
 
 const WEIGHT_MATERIALS = ["Dumbells", "Gewichtje", "Halterschijf"];
 function hasWeightMaterial(ex){ return ex.materiaal.some(m => WEIGHT_MATERIALS.includes(m)); }
+function hasMedballMaterial(ex){ return ex.materiaal.includes("Medicine ball"); }
+const BAND_VALUES = ["1","2","3","4","5","oranje"];
+const MEDBALL_VALUES = ["4","6","8"];
 function hasBandMaterial(ex){ return ex.materiaal.includes("Rekker/elastiek"); }
 
 function escapeAttr(str){
@@ -508,7 +520,8 @@ function renderCard(ex){
   const srText = [
     ex.sets_reps && ex.sets_reps !== "-" ? ex.sets_reps : null,
     isDumbell && weight ? `${weight}kg` : null,
-    hasBandMaterial(ex) && bandStrength ? `elastiek:${bandStrength}` : null
+    hasBandMaterial(ex) && bandStrength ? `elastiek:${bandStrength}` : null,
+    hasMedballMaterial(ex) && medballOverrides.get(ex.id) ? `medbal:${medballOverrides.get(ex.id)}kg` : null
   ].filter(Boolean).join(" · ");
   card.innerHTML = `
     <div class="card-top">
@@ -580,9 +593,19 @@ async function openDetail(ex){
     <div class="band-section">
       <p class="sheet-tags-title">Sterkte elastiek</p>
       <div class="band-chip-row" id="bandChipRow">
-        ${[1,2,3,4,5].map(n => `<button type="button" class="band-chip${String(n)===String(bandOverrides.get(ex.id)||"") ? " on" : ""}" data-val="${n}">${n}</button>`).join("")}
+        ${BAND_VALUES.map(n => `<button type="button" class="band-chip${n===String(bandOverrides.get(ex.id)||"") ? " on" : ""}${n==="oranje" ? " wide" : ""}" data-val="${n}">${n==="oranje" ? "Oranje" : n}</button>`).join("")}
       </div>
       <p id="bandStatus" style="font-size:12px;color:var(--ink-soft);margin-top:6px;"></p>
+    </div>
+    ` : ""}
+
+    ${hasMedballMaterial(ex) ? `
+    <div class="band-section">
+      <p class="sheet-tags-title">Gewicht medicine ball</p>
+      <div class="band-chip-row" id="medballChipRow">
+        ${MEDBALL_VALUES.map(n => `<button type="button" class="band-chip wide${n===String(medballOverrides.get(ex.id)||"") ? " on" : ""}" data-val="${n}">${n} kg</button>`).join("")}
+      </div>
+      <p id="medballStatus" style="font-size:12px;color:var(--ink-soft);margin-top:6px;"></p>
     </div>
     ` : ""}
 
@@ -772,7 +795,7 @@ async function openDetail(ex){
     console.error("Fout bij opbouwen van gewicht-veld", err);
   }
 
-  // ===== Elastic band strength (1-5) =====
+  // ===== Elastic band strength (1-5 or oranje) =====
   try{
     const bandRow = sheet.querySelector("#bandChipRow");
     if(bandRow){
@@ -799,6 +822,35 @@ async function openDetail(ex){
     }
   }catch(err){
     console.error("Fout bij opbouwen van elastiek-veld", err);
+  }
+
+  // ===== Medicine ball weight (4/6/8 kg) =====
+  try{
+    const medRow = sheet.querySelector("#medballChipRow");
+    if(medRow){
+      const medStatus = sheet.querySelector("#medballStatus");
+      medRow.querySelectorAll(".band-chip").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const val = btn.dataset.val;
+          const alreadyOn = btn.classList.contains("on");
+          medRow.querySelectorAll(".band-chip").forEach(b => b.classList.remove("on"));
+          const newVal = alreadyOn ? "" : val; // tap again to clear
+          if(!alreadyOn) btn.classList.add("on");
+          medStatus.textContent = "Opslaan…";
+          try{
+            await saveMedballWeight(ex.id, newVal);
+            medStatus.textContent = "Opgeslagen.";
+            render();
+            setTimeout(() => { if(medStatus.textContent === "Opgeslagen.") medStatus.textContent = ""; }, 1200);
+          }catch(err){
+            console.error(err);
+            medStatus.textContent = "Kon niet opslaan.";
+          }
+        });
+      });
+    }
+  }catch(err){
+    console.error("Fout bij opbouwen van medicine ball-veld", err);
   }
 
   // ===== Personal note =====

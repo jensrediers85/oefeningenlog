@@ -427,6 +427,7 @@ main{padding:14px 18px 40px;}
   border:1px solid var(--line); background:var(--paper-raised); color:var(--ink);
   font-size:15px; font-weight:700; cursor:pointer;
 }
+.band-chip.wide{ width:auto; padding:0 12px; }
 .band-chip.on{ background:var(--petrol); border-color:var(--petrol); color:#fff; }
 
 .variant-section{ margin-bottom:16px; }
