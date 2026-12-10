@@ -5299,5 +5299,166 @@ const EXERCISES = [
    "Stretch"
   ],
   "video": null
+ },
+ {
+  "id": 270,
+  "naam": "Bear hold met zitbal en rekker",
+  "maand": "December 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Doe een rekker rond beide knieën. 2. Plaats je voorarmen op een zitbal en steun met je knieën op de grond. 3. Hef de knieën enkele centimeters van de grond zodat je een bear hold aanneemt. 4. Duw vanuit deze positie beide knieën gecontroleerd naar buiten tegen de weerstand van de rekker. Focus: core, kracht abductoren heup, schouderstabiliteit, heupstabiliteit, evenwicht en coördinatie.",
+  "materiaal": [
+   "Rekker/elastiek",
+   "Swiss ball"
+  ],
+  "spiergroep": [
+   "Core",
+   "Abductoren",
+   "Schouders",
+   "Heupen",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 271,
+  "naam": "Triceps extension vanuit inclined lig",
+  "maand": "December 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Ga achterover liggen op een schuine bank (inclined positie). 2. Houd een gewicht in beide handen boven de borst met gestrekte armen. 3. Houd de bovenarmen stil en buig de ellebogen langzaam. 4. Keer terug naar startpositie. Focus: kracht triceps en schouderstabiliteit",
+  "materiaal": [
+   "Dumbells",
+   "Fitnessbank"
+  ],
+  "spiergroep": [
+   "Triceps",
+   "Schouders"
+  ],
+  "type": [
+   "Kracht"
+  ],
+  "video": null
+ },
+ {
+  "id": 272,
+  "naam": "UP stand met gewicht van links naar rechts",
+  "maand": "December 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x5",
+  "beschrijving": "1. Ga op 1 been op een airex matje staan met een gewicht in je hand. 2. Hef het gewicht zijwaarts omhoog met gestrekte arm tot schouderhoogte. 3. Laat het gewicht terug naar beneden zakken en geef het door naar je andere arm. 4. Hef het gewicht ook die kant op dezelfde manier tot schouderhoogte. 5. Keer terug naar beginpositie. Focus: evenwicht, kracht schouders",
+  "materiaal": [
+   "Dumbells",
+   "Airex kussen"
+  ],
+  "spiergroep": [
+   "Schouders",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 273,
+  "naam": "Reverse lunge met gewicht overhead",
+  "maand": "December 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Ga rechtop staan met een gewicht boven het hoofd in 1 hand. 2. Zet één voet naar achteren en houd je arm gestrekt omhoog. 3. Zak gecontroleerd tot beide knieën ongeveer 90° gebogen zijn. 4. Houd de romp rechtop en het gewicht stabiel boven het hoofd. 5. Keer terug naar de startpositie. 6. Herhaal met het andere been. 7. Na 10X (5 elk been), switch het gewicht naar je andere arm. Focus: kracht quadriceps, schouderstabiliteit, core, evenwicht",
+  "materiaal": [
+   "Dumbells"
+  ],
+  "spiergroep": [
+   "Quadriceps",
+   "Schouders",
+   "Core",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 274,
+  "naam": "UP bridge met been op box",
+  "maand": "December 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Ga op de rug liggen met één hiel op een box. 2. Houd het andere been omhoog. 3. Duw de hiel in de box en hef de heupen omhoog. 4. Breng schouders, heupen en knie in één rechte lijn. 5. Laat de heupen gecontroleerd zakken. Focus: kracht rug en hamstrings, stabiliteit bekken",
+  "materiaal": [
+   "Plyobox"
+  ],
+  "spiergroep": [
+   "Rug",
+   "Hamstrings",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
+ },
+ {
+  "id": 275,
+  "naam": "Tripple extension naar box met aquabag",
+  "maand": "December 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "2x10",
+  "beschrijving": "1. Ga rechtop staan met een aquabag vast voor het lichaam. 2. Voer een eenbenige deadlift uit door vanuit de heup voorover te kantelen terwijl het vrije been naar achter strekt. 3. Breng vervolgens het vrije been explosief naar voren richting de box. 4. Tegelijkertijd strek je het steunbeen krachtig in de heup, knie en enkel. 5. Plaats de voorste voet gecontroleerd op de box. 6. Keer terug naar de startpositie en herhaal. Focus: kracht kuit, hamstrings, stabiliteit",
+  "materiaal": [
+   "Aquabag",
+   "Plyobox"
+  ],
+  "spiergroep": [
+   "Kuiten",
+   "Hamstrings",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit",
+   "Explosief"
+  ],
+  "video": null
+ },
+ {
+  "id": 276,
+  "naam": "Split squat met rekker",
+  "maand": "December 2026",
+  "bron": "Kine (Febe)",
+  "level": null,
+  "sets_reps": "",
+  "beschrijving": "1. Neem een split stance aan met je rechter voet voor en linker voet achter. 2. Hang een rekker rond de voorste enkel zodat de rekker van rechts komt. 3. Hef je rechter hiel van de grond. 4. Buig beide knieën en zak gecontroleerd naar beneden. 5. Houd de voorste knie in lijn met de voet. 6. Duw jezelf terug omhoog via de voorste voet. Focus: kracht quadriceps, kuit, tibialis posterior, stabiliteit",
+  "materiaal": [
+   "Rekker/elastiek"
+  ],
+  "spiergroep": [
+   "Quadriceps",
+   "Kuiten",
+   "Schenen",
+   "Enkelstabiliteit",
+   "Stabiliteit/evenwicht"
+  ],
+  "type": [
+   "Kracht",
+   "Stabiliteit"
+  ],
+  "video": null
  }
 ];

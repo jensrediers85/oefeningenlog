@@ -40,7 +40,7 @@ const MONTH_ORDER = [
 "Juni 2024","Juli 2024","Augustus 2024","September 2024","Oktober 2024","November 2024","December 2024",
 "Januari 2025","Februari 2025","Maart 2025","April 2025","Mei 2025",
 "Juni 2025","Juli 2025","Augustus 2025","September 2025","November 2025","December 2025",
-"Januari 2026","Februari 2026","Maart 2026","April 2026","Mei 2026","Juni 2026","Juli 2026","Augustus 2026","September 2026","Oktober 2026","November 2026"
+"Januari 2026","Februari 2026","Maart 2026","April 2026","Mei 2026","Juni 2026","Juli 2026","Augustus 2026","September 2026","Oktober 2026","November 2026","December 2026"
 ];
 const monthIndex = m => MONTH_ORDER.indexOf(m);
 
@@ -48,7 +48,7 @@ const TYPE_ORDER = ["Kracht","Stabiliteit","Explosief","Stretch"];
 const MATERIAAL_ORDER = ["Geen (bodyweight)","Dumbells","Rekker/elastiek","Swiss ball","Plyobox","Step",
   "Medicine ball","Rode bal","Fitnessbank","Aquabag","Airex kussen","Halterschijf","Gewichtje","Tafel/bank","Trap"];
 const SPIER_ORDER = ["Quadriceps","Hamstrings","Glutei","Adductoren","Abductoren","Kuiten","Core","Buikspieren",
-  "Rug","Schouders","Borst","Biceps","Triceps","Heupflexoren","Heupen","Stabiliteit/evenwicht"];
+  "Rug","Schouders","Borst","Biceps","Triceps","Heupflexoren","Heupen","Schenen","Enkelstabiliteit","Stabiliteit/evenwicht"];
 const state = { q: "", type: new Set(), materiaal: new Set(), spiergroep: new Set() };
 
 function photoDocId(exId){ return `${currentUser.uid}_${exId}`; }
@@ -568,7 +568,7 @@ async function openDetail(ex){
       <p class="sheet-tags-title">Gewicht (dumbells)</p>
       <div class="weight-input-wrap">
         <button type="button" id="weightMinus" class="weight-step-btn">−</button>
-        <input type="number" id="weightInput" class="weight-input" min="1" max="12" step="0.5" placeholder="—" value="${escapeAttr(weightOverrides.get(ex.id) || "")}">
+        <input type="number" id="weightInput" class="weight-input" min="1" step="0.5" placeholder="—" value="${escapeAttr(weightOverrides.get(ex.id) || "")}">
         <span class="weight-unit">kg</span>
         <button type="button" id="weightPlus" class="weight-step-btn">＋</button>
       </div>
@@ -738,11 +738,11 @@ async function openDetail(ex){
         let v = weightInput.value;
         clearTimeout(weightTimer);
         weightTimer = setTimeout(() => {
-          // clamp to the 1–12 kg range, but allow empty (clears the value)
+          // minimum 1 kg, no upper limit; allow empty (clears the value)
           if(v !== ""){
             let num = parseFloat(v.replace(",", "."));
             if(isNaN(num)) num = "";
-            else num = Math.min(12, Math.max(1, num));
+            else num = Math.max(1, Math.round(num * 2) / 2);
             v = num === "" ? "" : String(num);
             weightInput.value = v;
           }
@@ -755,7 +755,7 @@ async function openDetail(ex){
         clearTimeout(weightTimer);
         const current = parseFloat(weightInput.value) || 0;
         const step = current < 10 ? 1 : 0.5;
-        const next = Math.min(12, Math.round((current + step) * 2) / 2);
+        const next = Math.round((current + step) * 2) / 2;
         weightInput.value = String(next);
         commitWeight(String(next));
       });
